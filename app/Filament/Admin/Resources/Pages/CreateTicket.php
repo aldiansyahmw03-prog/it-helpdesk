@@ -1,0 +1,4 @@
+<?php
+namespace App\Filament\Admin\Resources\Pages;
+use App\Filament\Admin\Resources\TicketResource; use Filament\Resources\Pages\CreateRecord;
+class CreateTicket extends CreateRecord { protected static string $resource=TicketResource::class; }

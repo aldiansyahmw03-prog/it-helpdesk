@@ -1,0 +1,4 @@
+<?php
+namespace App\Http\Controllers;
+use App\Models\{Category,Ticket}; use App\Services\TicketService; use Illuminate\Http\Request;
+class PublicTicketController extends Controller { public function create(){return view('tickets.create',['categories'=>Category::where('is_active',true)->get()]);} public function store(Request $r,TicketService $service){$data=$r->validate(['reporter_name'=>'required|max:100','reporter_unit'=>'required|max:100','category_id'=>'required|exists:categories,id','title'=>'required|max:150','description'=>'required','location'=>'required|max:150','priority'=>'required|in:low,medium,high,urgent','attachment'=>'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048']); $ticket=$service->create($data,$r->file('attachment')); return redirect()->route('tickets.track',$ticket->tracking_token); } public function track(string $token){$ticket=Ticket::where('tracking_token',$token)->firstOrFail(); return view('tickets.track',compact('ticket'));} }
